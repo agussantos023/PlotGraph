@@ -9,9 +9,9 @@
 }
 
 @theme{
-	--color-bg-app: #181818;
-  --color-text-primary: #f5f5f5;
-  --color-text-muted: #a1a1aa;
+	--color-cbg-app: #181818;
+  --color-btext-primary: #f5f5f5;
+  --color-btext-muted: #a1a1aa;
 
 	
   --font-sans: "Inter", system-ui, sans-serif;

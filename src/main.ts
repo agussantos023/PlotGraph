@@ -1,23 +1,16 @@
-import { invoke } from "@tauri-apps/api/core";
+import { startRouter } from "./router";
+import { renderLibrary } from "./views/library/library";
+import { renderPanel } from "./views/panel/panel";
 
-let greetInputEl: HTMLInputElement | null;
-let greetMsgEl: HTMLElement | null;
+const appEl = document.querySelector<HTMLElement>("#app");
 
-async function greet() {
-	if (greetMsgEl && greetInputEl) {
-		// Learn more about Tauri commands at https://tauri.app/develop/calling-rust/
-		greetMsgEl.textContent = await invoke("greet", {
-			name: greetInputEl.value,
-		});
-	}
+if (!appEl) {
+	throw new Error("No se encontró el contenedor #app en index.html");
 }
 
-
 window.addEventListener("DOMContentLoaded", () => {
-	greetInputEl = document.querySelector("#greet-input");
-	greetMsgEl = document.querySelector("#greet-msg");
-	document.querySelector("#greet-form")?.addEventListener("submit", (e) => {
-		e.preventDefault();
-		greet();
+	startRouter(appEl, {
+		library: renderLibrary,
+		panel: renderPanel,
 	});
 });
